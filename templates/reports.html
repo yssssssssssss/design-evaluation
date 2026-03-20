@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}历史报告{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>历史报告</h1>
+  <p class="muted">以下内容来自 output 目录，按最近更新时间倒序显示。</p>
+</div>
+
+<div class="card report-list">
+  {% if reports %}
+    {% for report in reports %}
+    <div class="report-item">
+      <div><a href="/reports/{{ report.filename }}">{{ report.filename }}</a></div>
+      <div class="muted">更新时间：{{ report.updated_at.strftime('%Y-%m-%d %H:%M:%S') }} · {{ report.size }} bytes</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="muted">当前还没有生成任何报告。</div>
+  {% endif %}
+</div>
+{% endblock %}

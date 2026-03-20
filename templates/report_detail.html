@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}报告详情{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>报告详情</h1>
+  <p class="muted">当前文件：{{ filename }}</p>
+  <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+    <a href="/reports">返回报告列表</a>
+    <a href="/">新建任务</a>
+  </div>
+</div>
+
+<div class="card markdown">
+  {{ html_content | safe }}
+</div>
+{% endblock %}

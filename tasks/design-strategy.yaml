@@ -1,0 +1,32 @@
+task_id: design-strategy-001
+name: 竞品设计策略分析
+description: 分析主要竞品的设计趋势、用户体验策略，并生成设计建议
+keywords:
+  - 用户体验
+  - 设计趋势
+  - 交互设计
+  - 视觉设计
+  - 信息架构
+analyzer: design_strategy
+output_dir: output
+max_concurrent: 3
+
+sources:
+  # 示例：分析设计相关的文章和网站
+  - url: https://www.nngroup.com/articles/
+    platform: jina
+    keywords:
+      - UX design
+      - usability
+
+  - url: https://www.smashingmagazine.com/
+    platform: jina
+    keywords:
+      - web design
+      - UI patterns
+
+  - url: https://dribbble.com/
+    platform: jina
+    keywords:
+      - design trends
+      - visual design

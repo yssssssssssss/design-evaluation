@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}新建分析任务{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>网页分析任务</h1>
+  <p class="muted">输入网页地址后，系统会调用现有 Pipeline 执行采集、分析，并把结果保存到 output 目录。</p>
+</div>
+
+<div class="card">
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/run" class="grid">
+    <div class="grid grid-2">
+      <div>
+        <label for="name">任务名称</label>
+        <input id="name" name="name" value="网页设计分析任务" required>
+      </div>
+      <div>
+        <label for="analyzer">分析器</label>
+        <select id="analyzer" name="analyzer">
+          <option value="semantic">semantic</option>
+          <option value="design_strategy">design_strategy</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label for="description">任务描述</label>
+      <textarea id="description" name="description">分析输入网页中的设计趋势、可用性与用户体验重点。</textarea>
+    </div>
+
+    <div class="grid grid-2">
+      <div>
+        <label for="keywords_text">关键词（每行一个）</label>
+        <textarea id="keywords_text" name="keywords_text">{{ default_keywords }}</textarea>
+      </div>
+      <div>
+        <label for="urls_text">网页 URL（每行一个）</label>
+        <textarea id="urls_text" name="urls_text" required>{{ default_urls }}</textarea>
+      </div>
+    </div>
+
+    <div style="max-width: 220px;">
+      <label for="max_concurrent">最大并发</label>
+      <input id="max_concurrent" name="max_concurrent" type="number" min="1" max="5" value="2">
+    </div>
+
+    <div>
+      <button class="btn" type="submit">开始执行</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

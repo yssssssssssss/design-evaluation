@@ -1,0 +1,25 @@
+task_id: real-test-001
+name: 真实网页语义分析测试
+description: 使用真实网页源验证采集、OpenAI 兼容接口分析与 Markdown 报告输出链路
+keywords:
+  - usability
+  - user experience
+  - design principles
+analyzer: semantic
+output_dir: output
+max_concurrent: 2
+
+sources:
+  - url: https://www.nngroup.com/articles/ten-usability-heuristics/
+    platform: jina
+    keywords:
+      - usability
+      - heuristic
+      - user interface
+
+  - url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Design_for_developers
+    platform: jina
+    keywords:
+      - design
+      - accessibility
+      - user experience

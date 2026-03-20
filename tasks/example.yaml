@@ -1,0 +1,24 @@
+task_id: example-001
+name: 竞品设计分析
+description: 分析主要竞品的设计趋势和用户体验策略
+keywords:
+  - 用户体验
+  - 设计趋势
+  - 交互设计
+analyzer: semantic  # semantic 或 design_strategy
+output_dir: output
+max_concurrent: 3
+
+sources:
+  - url: https://example.com/article1
+    platform: jina
+  - url: https://example.com/article2
+    platform: jina
+    keywords:
+      - 特定关键词
+  - url: https://example.com/product
+    platform: web
+    css_selectors:
+      title: "h1::text"
+      description: ".product-desc::text"
+      features: ".feature-list li::text"

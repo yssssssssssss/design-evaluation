@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}任务执行结果{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>任务执行完成</h1>
+  <p class="muted">本次任务已经完成采集与分析，报告已落盘到 output 目录。</p>
+</div>
+
+<div class="summary">
+  <div class="card">
+    <strong>任务</strong>
+    <div>{{ result.task_name }}</div>
+  </div>
+  <div class="card">
+    <strong>分析器</strong>
+    <div>{{ result.analyzer_type }}</div>
+  </div>
+  <div class="card">
+    <strong>有效来源</strong>
+    <div>{{ result.valid_sources }}/{{ result.sources_count }}</div>
+  </div>
+  <div class="card">
+    <strong>任务 ID</strong>
+    <div>{{ result.task_id }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>后续操作</h2>
+  <ul>
+    {% if filename %}
+    <li><a href="/reports/{{ filename }}">查看本次报告</a></li>
+    {% endif %}
+    <li><a href="/reports">查看历史报告列表</a></li>
+    <li><a href="/">继续新建任务</a></li>
+  </ul>
+</div>
+{% endblock %}
